@@ -223,8 +223,14 @@ export function drawQuayLive(ctx, view) {
     ctx.fillStyle = '#ff7a60';
     ctx.fillRect(PETREL_FAR.x - 1, PETREL_FAR.y - 1, 2.5, 2.5);
   }
-  drawMaren(ctx, MAREN_SEAT.x, MAREN_SEAT.y, t, speaker === 'maren', s.flags.rangBell && !s.flags.marenForgaveBell ? 'cross' : 'calm');
+  // Maren a little larger than life-size on her crate, so her bowed shape reads even in a thumbnail.
+  ctx.save();
+  ctx.translate(MAREN_SEAT.x, MAREN_SEAT.y);
+  ctx.scale(MAREN_SCALE, MAREN_SCALE);
+  drawMaren(ctx, 0, 0, t, speaker === 'maren', s.flags.rangBell && !s.flags.marenForgaveBell ? 'cross' : 'calm');
+  ctx.restore();
 }
+const MAREN_SCALE = 1.14;
 
 /** The whole background, painted once into an offscreen canvas. */
 export function paintQuay(ctx, rng) {
@@ -244,12 +250,12 @@ export const quayScene = {
   seed: 11,
   paint: paintQuay,
   drawLive: drawQuayLive,
-  speakers: { maren: [MAREN_SEAT.x + 30, MAREN_SEAT.y - 108] },
+  speakers: { maren: [MAREN_SEAT.x + 30, MAREN_SEAT.y - 136] },
   track: [[52, 404], [300, 404], [620, 406], [850, 398], [900, 390]],
-  scale: () => 1,
+  scale: () => 1.12,
   darkness: 0.88,
   hotspots: [
-    { id: 'maren', name: 'Maren', rect: [200, 290, 70, 112], stand: [306, 404], face: 'left', verb: 'talk' },
+    { id: 'maren', name: 'Maren', rect: [196, 280, 78, 122], stand: [312, 404], face: 'left', verb: 'talk' },
     { id: 'quayLamp', name: 'Quay lamp', rect: [534, 160, 52, 240], stand: [516, 405], face: 'right', verb: 'use' },
     { id: 'tideBell', name: 'Tide bell', rect: [66, 284, 60, 100], stand: [128, 404], face: 'left', verb: 'use' },
     { id: 'nets', name: 'Heap of nets', rect: [130, 342, 70, 58], stand: [170, 404], face: 'left', verb: 'look' },
