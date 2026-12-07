@@ -1,0 +1,6 @@
+[
+  { "name": "1-quay.jpg", "query": "?shot=quay" },
+  { "name": "2-stair.jpg", "query": "?shot=stair" },
+  { "name": "3-beacon.jpg", "query": "?shot=beacon" },
+  { "name": "4-homecoming.jpg", "query": "?shot=homecoming" }
+]
