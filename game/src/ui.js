@@ -409,6 +409,20 @@ export function drawCursor(ctx, game, info) {
   }
 }
 
+/** The ring that marks where a walk click landed, widening and fading over half a second. */
+export function drawRipple(ctx, game) {
+  const r = game.ripple;
+  if (!r) return;
+  const age = game.t - r.at;
+  if (age > 0.6) return;
+  const k = age / 0.6;
+  ctx.strokeStyle = rgba(PALETTE.paper, 0.8 * (1 - k));
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(r.x, r.y, 6 + k * 22, 2 + k * 6, 0, 0, Math.PI * 2);
+  ctx.stroke();
+}
+
 export function drawFade(ctx, game) {
   if (!game.fade) return;
   const f = game.fade.t < 0.22 ? game.fade.t / 0.22 : 1 - (game.fade.t - 0.22) / 0.23;

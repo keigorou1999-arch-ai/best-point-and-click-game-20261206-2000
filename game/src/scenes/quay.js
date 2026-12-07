@@ -218,7 +218,7 @@ export function drawQuayLive(ctx, view) {
     const p = Math.min(1, ending / 9);
     const ease = 1 - (1 - p) ** 3;
     drawPetrel(ctx, -60 + ease * 330, 252 + ease * 54, 0.45 + ease * 0.7, t);
-  } else if (Math.sin(t * 2.4) > -0.3) {
+  } else if (Math.sin(t * 2.4) > -0.6) {
     glow(ctx, PETREL_FAR.x, PETREL_FAR.y, 9, '#ff4a3a', 0.9);
     ctx.fillStyle = '#ff7a60';
     ctx.fillRect(PETREL_FAR.x - 1, PETREL_FAR.y - 1, 2.5, 2.5);

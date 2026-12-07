@@ -236,9 +236,71 @@ export function drawStairLive(ctx, view) {
   }
 }
 
+/** A sash window: dark glass, or curtained and lit from inside. */
+function paintWindow(ctx, x, y, w, h, lit) {
+  ctx.fillStyle = '#e4ddcc';
+  ctx.fillRect(x - 3, y - 3, w + 6, h + 6);
+  ctx.fillStyle = lit ? '#e9b064' : '#28324a';
+  ctx.fillRect(x, y, w, h);
+  if (lit) {
+    glow(ctx, x + w / 2, y + h / 2, w * 1.4, PALETTE.amber, 0.3);
+    ctx.fillStyle = '#9b4a2e';
+    ctx.fillRect(x, y, w * 0.22, h);
+    ctx.fillRect(x + w * 0.78, y, w * 0.22, h);
+  } else {
+    ctx.fillStyle = 'rgba(160,180,210,0.18)';
+    ctx.fillRect(x + 3, y + 3, w * 0.3, h * 0.4);
+  }
+  ctx.strokeStyle = '#e4ddcc';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x, y + h / 2);
+  ctx.lineTo(x + w, y + h / 2);
+  ctx.moveTo(x + w / 2, y);
+  ctx.lineTo(x + w / 2, y + h);
+  ctx.stroke();
+  ctx.fillStyle = '#b6b0a2';
+  ctx.fillRect(x - 5, y + h + 3, w + 10, 4);
+}
+
+/** The lived-in things on the walls: more windows, drainpipes, a pot of geraniums, ivy, a house number. */
+function paintHouseDetails(ctx, rng) {
+  paintWindow(ctx, 40, 206, 40, 44, true);
+  paintWindow(ctx, 332, 150, 30, 34, false);
+  paintWindow(ctx, 692, 132, 34, 40, false);
+  paintWindow(ctx, 880, 92, 40, 46, true);
+  // Geraniums on the lit window's sill.
+  ctx.fillStyle = '#8a4a2a';
+  ctx.fillRect(44, 254, 32, 9);
+  for (let i = 0; i < 9; i += 1) {
+    ctx.fillStyle = i % 3 ? '#4e6a3a' : '#c4443a';
+    ctx.beginPath();
+    ctx.arc(46 + i * 3.6, 250 - (i % 2) * 3, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // Cast-iron drainpipes, each with a hopper at the top.
+  for (const [x, top] of [[272, 150], [758, 70]]) {
+    ctx.fillStyle = '#2a2c34';
+    ctx.fillRect(x, top, 5, 440 - top);
+    ctx.fillRect(x - 4, top, 13, 8);
+    for (let y = top + 40; y < 440; y += 60) ctx.fillRect(x - 1.5, y, 8, 3);
+  }
+  // Ivy climbing the upper house from the stair.
+  strokes(ctx, rng, { x: 840, y: 150, w: 70, h: 90 }, { colours: ['#3e5a34', '#56743e', '#2a3e24'], count: 160, length: 6, width: 3, angle: -1.2, spread: 1.6, alpha: 0.85 });
+  // The blue door's number, painted on the lintel.
+  ctx.fillStyle = '#e8e2d2';
+  ctx.font = "bold 10px Georgia, serif";
+  ctx.textAlign = 'center';
+  ctx.fillText('7', 138, 240);
+  ctx.textAlign = 'left';
+  // Damp and soot where the walls meet the steps.
+  strokes(ctx, rng, { x: 0, y: 300, w: 960, h: 60 }, { colours: ['#4a4a4e', '#5e5a52'], count: 220, length: 22, width: 2, angle: 1.57, spread: 0.1, alpha: 0.18 });
+}
+
 export function paintStair(ctx, rng) {
   paintView(ctx, rng);
   paintHouses(ctx, rng);
+  paintHouseDetails(ctx, rng);
   paintWallBracket(ctx, 650, STAIR_LAMP.y - 6, 30);
   paintSteps(ctx, rng);
   // Low fog pooling in the bottom-left, where the stair goes down toward the water.
@@ -262,7 +324,7 @@ export const stairScene = {
   scale: () => 0.84,
   darkness: 0.88,
   hotspots: [
-    { id: 'pell', name: 'Pell the baker', rect: [462, 200, 64, 106], stand: [434, 306], face: 'right', verb: 'talk' },
+    { id: 'pell', name: 'Pell the baker', rect: [462, 200, 64, 106], stand: [414, 306], face: 'right', verb: 'talk' },
     { id: 'stairLamp', name: 'Stair lamp', rect: [652, 150, 48, 66], stand: [640, 298], face: 'right', verb: 'use' },
     { id: 'singingStep', name: 'Singing step', rect: [206, 348, 50, 26], stand: [196, 376], face: 'right', verb: 'use', when: (s) => s.flags.heardStep && !s.flags.stepOpened },
     { id: 'stepHole', name: 'Hollow under the step', rect: [206, 348, 50, 26], stand: [196, 376], face: 'right', verb: 'look', when: (s) => s.flags.stepOpened },
@@ -275,6 +337,8 @@ export const stairScene = {
   ],
   entries: { bottom: [70, 415], top: [920, 170] },
   lights: [
+    { id: 'always', x: 60, y: 228, radius: 70, strength: 0.6 },
+    { id: 'always', x: 900, y: 115, radius: 70, strength: 0.6 },
     { id: 'stairLamp', x: STAIR_LAMP.x, y: STAIR_LAMP.y + 40, radius: 230 },
     { id: 'stairLamp', x: STAIR_LAMP.x - 20, y: 300, radius: 200, strength: 0.9 },
     { id: 'always', x: 585, y: 240, radius: 120, strength: 0.7 },

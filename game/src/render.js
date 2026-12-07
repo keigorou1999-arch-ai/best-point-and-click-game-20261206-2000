@@ -5,7 +5,7 @@ import { SCENES } from './scenes/index.js';
 import { makeRng } from './rng.js';
 import { drawInes } from './actors.js';
 import { activeLights, drawFog, drawLighting } from './lighting.js';
-import { drawCursor, drawEndingCard, drawFade, drawHints, drawLogbook, drawSpeech, drawStrip, drawTitle } from './ui.js';
+import { drawCursor, drawEndingCard, drawFade, drawHints, drawLogbook, drawRipple, drawSpeech, drawStrip, drawTitle } from './ui.js';
 
 /** Paint every scene's background once, at PAINT_SCALE, into its own canvas. */
 export function paintBackgrounds() {
@@ -62,6 +62,7 @@ export function renderFrame(ctx, game, backgrounds, view, pixelRatio, hasSave) {
   if (game.mode === 'title') {
     drawTitle(ctx, game, hasSave);
   } else {
+    drawRipple(ctx, game);
     drawHints(ctx, game);
     drawSpeech(ctx, game);
     drawStrip(ctx, game, k);

@@ -37,6 +37,7 @@ export class Game {
     this.mouse = { x: -100, y: -100 };
     this.ending = null;
     this.flash = null;
+    this.ripple = null;
   }
 
   get scene() {
@@ -145,6 +146,9 @@ export class Game {
     const h = this.hotspotAt(x, y);
     if (!h) {
       this.walkTo(x, null);
+      // A ring on the ground where she is headed: the click is answered before she arrives.
+      const tx = this.walker.target;
+      this.ripple = { x: tx, y: trackY(this.scene.track, tx), at: this.t };
       return;
     }
     if (this.selected) {

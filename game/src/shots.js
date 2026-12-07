@@ -65,7 +65,7 @@ const SHOTS = {
   },
   stair(game) {
     game.state = playTo('stair');
-    game.walker = { x: 434, target: 434, facing: 1, phase: 0 };
+    game.walker = { x: 414, target: 414, facing: 1, phase: 0 };
     game.talk = { npc: 'pell', choiceSet: null };
     game.state.flags.metPell = true;
     game.state.flags.askedWren = true;
@@ -73,14 +73,19 @@ const SHOTS = {
     game.mouse = { x: 260, y: 474 };
   },
   beacon(game) {
-    game.state = playTo('beacon');
-    game.state.lit.quayLamp = true;
-    game.walker = { x: 600, target: 600, facing: 1, phase: 0 };
-    game.state.inventory = game.state.inventory.filter((i) => i !== 'lanternLit');
-    game.state.inventory.push('lanternLit');
-    game.line = { who: 'ines', text: 'The beacon roars up. Out at sea, the red light turns toward us.', until: Infinity };
-    game.selected = 'logbook';
-    game.mouse = { x: 150, y: 352 };
+    // The hasty route: up the hill with the lantern before the stair lamp is lit. The beacon burns,
+    // and the spyglass shows the Petrel stopped outside the Teeth: the leading lights are the answer.
+    const s = playTo('quay');
+    apply(s, useItemOn('loaf', 'maren', s));
+    topic(s, 'maren', 'lantern');
+    apply(s, combine('lantern', 'matches', s));
+    s.scene = 'beacon';
+    apply(s, useItemOn('pole', 'gate', s));
+    apply(s, useItemOn('lanternLit', 'beacon', s));
+    game.state = s;
+    game.walker = { x: 190, target: 190, facing: -1, phase: 0 };
+    game.line = { who: 'ines', text: 'She has turned toward the beacon... and stopped dead, outside the Teeth. She cannot find the channel.', until: Infinity };
+    game.mouse = { x: 322, y: 358 };
   },
   homecoming(game) {
     game.state = playTo('beacon');
@@ -97,7 +102,7 @@ export function stageShot(game, name) {
   const stage = SHOTS[name];
   if (!stage) return false;
   game.mode = 'play';
-  game.t = 12.5;
+  game.t = 11.9;
   game.reset();
   game.hintsUntil = 0;
   stage(game);

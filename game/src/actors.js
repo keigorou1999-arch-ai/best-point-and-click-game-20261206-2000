@@ -244,21 +244,69 @@ export function drawPell(ctx, x, doorTopY, t, talking) {
   ctx.save();
   ctx.translate(x, doorTopY);
   const breathe = Math.sin(t * 1.5) * 0.8;
-  ctx.fillStyle = '#e7dcc4';
+  // Broad shoulders in a blue work shirt, sloping down from a thick neck.
+  ctx.fillStyle = '#5f7a92';
   ctx.beginPath();
-  ctx.moveTo(-26, 2);
-  ctx.quadraticCurveTo(-30, -36 - breathe, -6, -44 - breathe);
-  ctx.lineTo(8, -44 - breathe);
-  ctx.quadraticCurveTo(30, -36 - breathe, 26, 2);
+  ctx.moveTo(-34, 4);
+  ctx.quadraticCurveTo(-36, -38 - breathe, -12, -46 - breathe);
+  ctx.lineTo(12, -46 - breathe);
+  ctx.quadraticCurveTo(36, -38 - breathe, 34, 4);
   ctx.closePath();
   ctx.fill();
-  // Shirt sleeves rolled to the elbow, forearms on the door.
-  ctx.fillStyle = '#6f8aa0';
-  ctx.fillRect(-30, -34, 10, 18);
-  ctx.fillRect(20, -34, 10, 18);
+  // The flour-white apron, its bib and neck strap, a round belly pressing at the door.
+  ctx.fillStyle = '#e7dcc4';
+  ctx.beginPath();
+  ctx.moveTo(-16, -32 - breathe);
+  ctx.lineTo(16, -32 - breathe);
+  ctx.quadraticCurveTo(26, -10, 22, 4);
+  ctx.lineTo(-22, 4);
+  ctx.quadraticCurveTo(-26, -10, -16, -32 - breathe);
+  ctx.fill();
+  ctx.strokeStyle = '#e7dcc4';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(-14, -32 - breathe);
+  ctx.lineTo(-7, -46 - breathe);
+  ctx.moveTo(14, -32 - breathe);
+  ctx.lineTo(7, -46 - breathe);
+  ctx.stroke();
+  // Forearms folded on the ledge of the half-door, sleeves rolled to the elbow.
+  ctx.fillStyle = '#5f7a92';
+  ctx.beginPath();
+  ctx.ellipse(-26, -10, 9, 7, 0.3, 0, Math.PI * 2);
+  ctx.ellipse(26, -10, 9, 7, -0.3, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#cf9a78';
-  ctx.fillRect(-30, -16, 24, 9);
-  ctx.fillRect(6, -16, 24, 9);
+  ctx.beginPath();
+  ctx.moveTo(-30, -6);
+  ctx.quadraticCurveTo(-4, -14, 14, -6);
+  ctx.lineTo(14, 1);
+  ctx.quadraticCurveTo(-4, -6, -30, 2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(30, -8);
+  ctx.quadraticCurveTo(6, -14, -10, -4);
+  ctx.lineTo(-10, 2);
+  ctx.quadraticCurveTo(6, -6, 30, -1);
+  ctx.closePath();
+  ctx.fill();
+  // The half-door in front of him: planks, a ledge, an iron strap hinge.
+  ctx.fillStyle = '#6b4428';
+  ctx.fillRect(-34, 0, 68, 44);
+  ctx.fillStyle = '#4a2f1c';
+  ctx.fillRect(-36, -2, 72, 5);
+  ctx.strokeStyle = 'rgba(30,18,10,0.6)';
+  ctx.lineWidth = 1;
+  for (let i = -2; i <= 2; i += 1) {
+    ctx.beginPath();
+    ctx.moveTo(i * 13, 4);
+    ctx.lineTo(i * 13, 44);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#1e1c20';
+  ctx.fillRect(-34, 12, 26, 3);
+  ctx.fillRect(-34, 32, 26, 3);
   // Head, moustache, cap.
   ctx.save();
   ctx.translate(0, -58 - breathe + (talking ? Math.sin(t * 10) * 1 : 0));

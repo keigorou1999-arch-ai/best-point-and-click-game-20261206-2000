@@ -152,7 +152,7 @@ export function drawBeaconLive(ctx, view) {
   const far = !s.lit.beacon;
   const px = far ? 300 + Math.sin(t * 0.3) * 40 : 380;
   const py = far ? 246 : 290;
-  if (Math.sin(t * 2.4) > -0.3) {
+  if (Math.sin(t * 2.4) > -0.6) {
     glow(ctx, px, py, far ? 8 : 14, '#ff4a3a', 0.9);
     ctx.fillStyle = '#ff7a60';
     ctx.fillRect(px - 1, py - 1, far ? 2.5 : 3.5, far ? 2.5 : 3.5);
